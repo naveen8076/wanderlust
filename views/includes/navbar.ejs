@@ -1,0 +1,44 @@
+<!-- Custom CSS for the Navbar -->
+<style>
+  .navbar-wanderlust {
+    background-color: #f8f9fa;
+    font-size: 1.1rem;
+  }
+  .navbar-wanderlust .navbar-brand {
+    color: #fe424d;
+    font-size: 1.5rem;
+  }
+  .navbar-wanderlust .nav-link {
+    color: #222222;
+  }
+   .navbar-wanderlust .nav-link:hover {
+    color: #fe424d;
+  }
+</style>
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top navbar-wanderlust">
+  <div class="container-fluid">
+    <a class="navbar-brand"><i class="fa-solid fa-compass"></i> Wanderlust</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listing">Explore</a>
+      
+      </div>
+      <div class="navbar-nav ms-auto">
+        <% if(!currentUser) { %>
+            <a class="nav-link" href="/listings/new">Airbnb your home</a>
+          <a class="nav-link" href="/signup"><b>Sign Up</b></a>
+          <a class="nav-link" href="/login"><b>Log In</b></a>
+        <% } %>
+        <% if(currentUser) { %>
+          <a class="nav-link" href="/listings/new">Airbnb your home</a>
+          <a class="nav-link" href="/logout">Log Out</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

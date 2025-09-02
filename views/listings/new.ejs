@@ -1,0 +1,72 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+   <div class="col-8 offset-2">
+    <h3>Creating New Listing</h3>
+    
+    <!-- enctype is required for file upload -->
+    <form method="POST" action="/listing" enctype="multipart/form-data" novalidate class="needs-validation">
+      
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input name="listing[title]"
+         placeholder="Enter title" 
+         type="text"
+         class="form-control" 
+         required />
+        <div class="valid-feedback">Looks good!</div>
+      </div>
+     
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea name="listing[description]" 
+         placeholder="Description" 
+         class="form-control" 
+         required></textarea>
+        <div class="invalid-feedback">Pls enter a short description </div>
+      </div>
+    
+      <div class="mb-3">
+        <label for="image" class="form-label">Upload Image</label>
+        <input name="listing[image]" 
+         type="file" 
+         class="form-control"
+         accept="image/*"
+         required />
+      </div>
+    
+      <div class="row">
+        <div class="mb-3 col-4">
+          <label for="price" class="form-label">Price</label>
+          <input name="listing[price]"
+           placeholder="120" 
+           type="number" 
+           class="form-control" 
+           required />
+          <div class="invalid-feedback">pls enter correct value</div>
+        </div>
+    
+        <div class="mb-3 col-4">
+          <label for="country" class="form-label">Country</label>
+          <input name="listing[country]" 
+           placeholder="Enter country name" 
+           type="text" 
+           class="form-control" 
+           required />
+        </div>
+      </div>
+  
+      <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input name="listing[location]"
+         placeholder="Enter location" 
+         type="text"  
+         class="form-control" 
+         required />
+        <div class="invalid-feedback">pls Mention country name </div>
+      </div>
+   
+      <button class="btn btn-dark add-btn mt-3">ADD</button>
+    </form>
+   </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<% layout("/layouts/boilerplate") %>
+
+<body>
+  <div id="filters" class="d-flex justify-content-center align-items-center mt-4">
+    <div class="filter active">
+      <div><i class="fa-solid fa-house"></i></div>
+      <p>Homes</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-hot-tub-person"></i></div>
+      <p>Experiences</p>
+    </div>
+    <div class="filter">
+       <div><i class="fa-solid fa-bell-concierge"></i></div>
+      <p>Services</p>
+    </div>
+  </div>
+
+  <div class="row mt-3">
+    <div class="col-8 offset-2">
+      <div class="search-bar shadow">
+        <div class="search-section">
+          <label for="where">Where</label>
+          <input id="where" type="text" placeholder="Search destinations">
+        </div>
+        <div class="search-section">
+          <label for="check-in">Check in</label>
+          <input id="check-in" type="text" placeholder="Add dates">
+        </div>
+        <div class="search-section">
+          <label for="check-out">Check out</label>
+          <input id="check-out" type="text" placeholder="Add dates">
+        </div>
+        <div class="search-section no-border">
+          <label for="who">Who</label>
+          <input id="who" type="text" placeholder="Add guests">
+        </div>
+        <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+    </div>
+  </div>
+  <h3 class="mt-4">All listing</h3>
+
+  <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3 g-4">
+  <% for (let listing of allListings) { %>
+    <div class="col">
+      <div class="card listing-card">
+        <a href="/listings/<%= listing._id %>" class="listing-link">
+          <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image">
+          <div class="card-img-overlay"></div>
+          <div class="card-body">
+            <p class="card-text">
+              <b><%= listing.title %></b><br>
+              &#8377;<%= listing.price.toLocaleString("en-IN") %>/night
+            </p>
+          </div>
+        </a>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+</body>
