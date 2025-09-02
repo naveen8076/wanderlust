@@ -236,7 +236,7 @@ app.delete("/listings/:id/reviews/:reviewId", isLoggedIn, isReviewAuthor, async 
 
 // ---------------- ROOT ----------------
 app.get("/", (req, res) => {
-  res.send("hi i am the root route 🚀");
+      res.redirect("/listing");
 });
 
 // ---------------- ERROR HANDLER ----------------
